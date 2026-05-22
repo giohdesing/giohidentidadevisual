@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gioh Designer Identidade Visual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --yellow:#ffa301;
+  --dark:#1d1d1b;
+  --white:#ffffff;
+  --gray:#f5f5f3;
+  --muted:#888880;
+  --border:rgba(29,29,27,.1);
+  --ff-title:'Bricolage Grotesque',sans-serif;
+  --ff-body:'Inter',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--ff-body);background:var(--white);color:var(--dark);overflow-x:hidden;cursor:none}
+
+/* cursor */
+.cursor{position:fixed;pointer-events:none;z-index:9999;mix-blend-mode:difference}
+.cursor-dot{width:8px;height:8px;background:var(--yellow);border-radius:50%;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+.cursor-ring{width:36px;height:36px;border:1.5px solid var(--yellow);border-radius:50%;transform:translate(-50%,-50%);transition:transform .1s,width .2s,height .2s;opacity:.5}
+body:hover .cursor-dot{width:8px;height:8px}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5vw;
+  transition:background .3s,border .3s;
+}
+nav.solid{background:var(--dark);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav-logo{
+  font-family:var(--ff-title);font-size:1.25rem;font-weight:700;
+  color:var(--white);text-decoration:none;letter-spacing:-.02em;
+  display:flex;align-items:center;gap:4px
+}
+.nav-logo .dot{color:var(--yellow);font-size:1.6rem;line-height:0;margin-top:4px}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{
+  font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(255,255,255,.55);text-decoration:none;transition:color .2s
+}
+.nav-links a:hover{color:var(--yellow)}
+.nav-cta{
+  background:var(--yellow)!important;color:var(--dark)!important;
+  padding:.45rem 1.1rem;border-radius:2px;font-weight:600!important;
+  transition:opacity .2s!important
+}
+.nav-cta:hover{opacity:.85!important}
+.hbg{display:none;flex-direction:column;gap:4px;background:none;border:none;cursor:none;padding:4px}
+.hbg span{width:22px;height:1.5px;background:var(--white);transition:.3s;display:block}
+
+/* HERO */
+#inicio{
+  min-height:100vh;background:var(--dark);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 5vw 7vh;position:relative;overflow:hidden;
+}
+.hero-bg-text{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:var(--ff-title);font-size:clamp(12rem,22vw,28rem);font-weight:800;
+  color:rgba(255,255,255,.03);white-space:nowrap;pointer-events:none;
+  letter-spacing:-.05em;line-height:1;user-select:none
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.7rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--yellow);margin-bottom:1.5rem;
+  opacity:0;animation:fadeUp .6s .1s forwards
+}
+.hero-tag span{width:28px;height:1px;background:var(--yellow);display:block}
+.hero-h1{
+  font-family:var(--ff-title);
+  font-size:clamp(3.5rem,8vw,9rem);
+  font-weight:800;line-height:.92;letter-spacing:-.04em;
+  color:var(--white);margin-bottom:2rem;
+  opacity:0;animation:fadeUp .7s .25s forwards
+}
+.hero-h1 mark{background:none;color:var(--yellow);-webkit-text-stroke:0}
+.hero-bottom{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .7s .45s forwards
+}
+.hero-sub{
+  font-size:.95rem;font-weight:300;line-height:1.7;
+  color:rgba(255,255,255,.5);max-width:380px
+}
+.hero-actions{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
+.btn-y{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--yellow);color:var(--dark);
+  padding:.85rem 2rem;border-radius:2px;
+  font-size:.78rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  text-decoration:none;transition:opacity .2s,transform .2s
+}
+.btn-y:hover{opacity:.88;transform:translateY(-1px)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:rgba(255,255,255,.6);
+  padding:.85rem 1.8rem;border-radius:2px;border:1px solid rgba(255,255,255,.15);
+  font-size:.78rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;
+  text-decoration:none;transition:border-color .2s,color .2s,transform .2s
+}
+.btn-ghost:hover{border-color:var(--yellow);color:var(--white);transform:translateY(-1px)}
+.scroll-ind{
+  display:flex;align-items:center;gap:8px;
+  font-size:.7rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.25);margin-top:3rem
+}
+.scroll-line{width:40px;height:1px;background:rgba(255,163,1,.35)}
+
+/* IMPORTÂNCIA */
+#importancia{padding:10rem 5vw;background:var(--white);position:relative;overflow:hidden}
+.imp-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;max-width:1200px;margin:0 auto;align-items:center}
+.imp-label{
+  font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--yellow);margin-bottom:1.2rem;
+  display:flex;align-items:center;gap:8px
+}
+.imp-label::before{content:'';width:22px;height:1px;background:var(--yellow)}
+.imp-title{
+  font-family:var(--ff-title);font-size:clamp(2.2rem,3.5vw,3.8rem);
+  font-weight:700;line-height:1.05;letter-spacing:-.03em;margin-bottom:1.5rem
+}
+.imp-title em{font-style:normal;color:var(--yellow)}
+.imp-body{font-size:.92rem;font-weight:300;line-height:1.8;color:#555550;margin-bottom:1.2rem}
+.imp-callout{
+  margin:2rem 0;padding:1.5rem 2rem;
+  background:var(--dark);border-radius:4px;
+  position:relative;overflow:hidden
+}
+.imp-callout::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--yellow)
+}
+.imp-callout p{
+  font-family:var(--ff-title);font-size:1.15rem;font-weight:600;
+  color:var(--white);line-height:1.5;letter-spacing:-.01em
+}
+.pillars{display:flex;flex-direction:column;gap:0}
+.pillar{
+  padding:1.6rem 0;border-bottom:1px solid var(--border);
+  display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:start;
+  transition:background .2s;cursor:default
+}
+.pillar:first-child{border-top:1px solid var(--border)}
+.pillar-num{
+  font-family:var(--ff-title);font-size:1.1rem;font-weight:700;
+  color:var(--yellow);min-width:28px
+}
+.pillar-name{
+  font-family:var(--ff-title);font-size:.95rem;font-weight:600;
+  margin-bottom:.3rem;letter-spacing:-.01em
+}
+.pillar-text{font-size:.83rem;font-weight:300;color:#888880;line-height:1.6}
+.pillar:hover .pillar-name{color:var(--yellow)}
+
+/* PACOTES */
+#pacotes{padding:10rem 5vw;background:var(--dark)}
+#pacotes .sec-label{color:rgba(255,163,1,.8)}
+#pacotes .sec-label::before{background:rgba(255,163,1,.8)}
+#pacotes .sec-title{color:var(--white)}
+#pacotes .sec-title em{color:var(--yellow)}
+#pacotes .sec-sub{color:rgba(255,255,255,.4)}
+.sec-label{
+  font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:8px;margin-bottom:1rem
+}
+.sec-label::before{content:'';width:22px;height:1px}
+.sec-title{
+  font-family:var(--ff-title);font-size:clamp(2rem,3.5vw,3.5rem);
+  font-weight:700;line-height:1.05;letter-spacing:-.03em;margin-bottom:.8rem
+}
+.sec-title em{font-style:normal}
+.sec-sub{font-size:.9rem;font-weight:300;line-height:1.7;max-width:520px}
+.sec-head{margin-bottom:4rem}
+.pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06);border-radius:4px;overflow:hidden}
+.pkg{
+  background:var(--dark);padding:2.5rem 2rem;
+  display:flex;flex-direction:column;gap:0;
+  transition:background .25s;position:relative;cursor:default
+}
+.pkg:hover{background:#242422}
+.pkg.hot{background:#222220}
+.pkg-ribbon{
+  position:absolute;top:0;right:0;
+  background:var(--yellow);color:var(--dark);
+  font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:.3rem .9rem;border-bottom-left-radius:4px
+}
+.pkg-tier{
+  font-size:.65rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--yellow);margin-bottom:.8rem
+}
+.pkg-name{
+  font-family:var(--ff-title);font-size:2rem;font-weight:800;
+  color:var(--white);letter-spacing:-.03em;line-height:1;margin-bottom:.7rem
+}
+.pkg-desc{font-size:.82rem;font-weight:300;color:rgba(255,255,255,.4);line-height:1.6;margin-bottom:1.8rem}
+.pkg-price{
+  display:flex;align-items:baseline;gap:3px;margin-bottom:2rem;
+  padding-bottom:1.8rem;border-bottom:1px solid rgba(255,255,255,.08)
+}
+.pkg-r{font-size:.85rem;color:rgba(255,255,255,.4);font-weight:300;letter-spacing:.05em;text-transform:uppercase}
+.pkg-val{
+  font-family:var(--ff-title);font-size:3rem;font-weight:800;
+  color:var(--white);line-height:1;letter-spacing:-.04em
+}
+.pkg-feats{list-style:none;display:flex;flex-direction:column;gap:.8rem;flex:1;margin-bottom:2rem}
+.pkg-feats li{
+  font-size:.82rem;font-weight:300;color:rgba(255,255,255,.55);
+  display:flex;align-items:flex-start;gap:.7rem;line-height:1.5
+}
+.pkg-feats li::before{
+  content:'';flex-shrink:0;width:14px;height:14px;border-radius:50%;
+  background:rgba(255,163,1,.15);border:1px solid rgba(255,163,1,.4);
+  margin-top:1px
+}
+.pkg-feats .inc{color:rgba(255,255,255,.25);font-style:italic}
+.pkg-btn-w{
+  display:block;text-align:center;padding:.85rem;border-radius:2px;
+  font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;transition:.2s
+}
+.pb-outline{border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7)}
+.pb-outline:hover{border-color:var(--yellow);color:var(--yellow)}
+.pb-fill{background:var(--yellow);color:var(--dark);border:1px solid var(--yellow)}
+.pb-fill:hover{background:#e69300}
+
+/* PROCESSO */
+#processo{padding:10rem 5vw;background:var(--gray)}
+#processo .sec-label{color:var(--yellow)}
+#processo .sec-label::before{background:var(--yellow)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;max-width:1200px;margin:4rem auto 0;position:relative}
+.steps::before{
+  content:'';position:absolute;top:36px;left:10%;right:10%;height:1px;
+  background:linear-gradient(to right,transparent,var(--yellow) 20%,var(--yellow) 80%,transparent)
+}
+.step-item{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:0 1rem;position:relative;
+  opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s
+}
+.step-item.vis{opacity:1;transform:none}
+.step-circle{
+  width:72px;height:72px;border-radius:50%;
+  background:var(--white);border:1.5px solid rgba(255,163,1,.25);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff-title);font-size:1.4rem;font-weight:800;color:var(--yellow);
+  margin-bottom:1.5rem;position:relative;z-index:1
+}
+.step-name{font-family:var(--ff-title);font-size:.92rem;font-weight:700;margin-bottom:.4rem;letter-spacing:-.01em}
+.step-desc{font-size:.78rem;font-weight:300;color:#888880;line-height:1.6}
+
+/* COMPARATIVO */
+#comparativo{padding:10rem 5vw;background:var(--white)}
+#comparativo .sec-label{color:var(--yellow)}
+#comparativo .sec-label::before{background:var(--yellow)}
+.tbl-wrap{max-width:1000px;margin:4rem auto 0;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+thead th{
+  font-family:var(--ff-title);font-size:1rem;font-weight:700;
+  letter-spacing:-.01em;color:var(--dark);
+  padding:.8rem 1.2rem 1.2rem;text-align:center;
+  border-bottom:2px solid var(--border)
+}
+thead th:first-child{text-align:left}
+thead .th-hot{color:var(--yellow)}
+tbody td{padding:.9rem 1.2rem;text-align:center;border-bottom:1px solid var(--border);color:#555550;font-weight:300}
+tbody td:first-child{text-align:left;font-weight:400;color:var(--dark)}
+.yes{color:var(--yellow);font-size:1rem;font-weight:700}
+.no{color:rgba(0,0,0,.15);font-size:1rem}
+tfoot .tf-price td{
+  font-family:var(--ff-title);font-size:1.6rem;font-weight:800;
+  padding:1.4rem 1.2rem .4rem;
+  border-top:2px solid var(--border);border-bottom:none;
+  letter-spacing:-.03em
+}
+tfoot .tf-price td:first-child{font-family:var(--ff-body);font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+tfoot .tf-price .hot-price{color:var(--yellow)}
+tfoot .tf-cta td{border:none;padding-top:.5rem;padding-bottom:1rem}
+tfoot .tf-cta td:first-child{border:none}
+
+/* FAQ */
+#faq{padding:10rem 5vw;background:var(--dark)}
+#faq .sec-label{color:rgba(255,163,1,.7)}
+#faq .sec-label::before{background:rgba(255,163,1,.7)}
+#faq .sec-title{color:var(--white)}
+#faq .sec-title em{color:var(--yellow)}
+.faq-grid{max-width:760px;margin:3.5rem auto 0}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.07)}
+.faq-item:first-child{border-top:1px solid rgba(255,255,255,.07)}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.3rem 0;cursor:none;gap:1.5rem;
+  font-size:.9rem;font-weight:400;color:rgba(255,255,255,.7);
+  user-select:none;transition:color .2s
+}
+.faq-q:hover{color:var(--white)}
+.faq-icon{
+  flex-shrink:0;width:26px;height:26px;border-radius:50%;
+  border:1px solid rgba(255,163,1,.35);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;color:var(--yellow);line-height:1;
+  transition:transform .3s,border-color .2s
+}
+.faq-item.open .faq-icon{transform:rotate(45deg);border-color:var(--yellow)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .3s}
+.faq-item.open .faq-a{max-height:280px;padding-bottom:1.2rem}
+.faq-a p{font-size:.85rem;font-weight:300;color:rgba(255,255,255,.4);line-height:1.8}
+
+/* CTA */
+#contato{
+  padding:10rem 5vw;background:var(--yellow);
+  text-align:center;position:relative;overflow:hidden
+}
+.cta-bg{
+  position:absolute;inset:0;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;overflow:hidden
+}
+.cta-bg-word{
+  font-family:var(--ff-title);font-size:clamp(10rem,20vw,22rem);
+  font-weight:800;color:rgba(29,29,27,.07);white-space:nowrap;letter-spacing:-.05em
+}
+.cta-label{
+  font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(29,29,27,.5);margin-bottom:1.2rem;
+  display:flex;align-items:center;justify-content:center;gap:8px
+}
+.cta-label::before,.cta-label::after{content:'';width:22px;height:1px;background:rgba(29,29,27,.3)}
+.cta-h2{
+  font-family:var(--ff-title);font-size:clamp(2.8rem,6vw,6.5rem);
+  font-weight:800;line-height:.92;letter-spacing:-.04em;color:var(--dark);
+  margin-bottom:1.2rem;position:relative
+}
+.cta-sub{
+  font-size:.95rem;font-weight:300;color:rgba(29,29,27,.6);
+  max-width:420px;margin:0 auto 2.5rem;line-height:1.7;position:relative
+}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative}
+.btn-dark{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--dark);color:var(--white);
+  padding:.9rem 2.2rem;border-radius:2px;
+  font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;transition:opacity .2s,transform .2s
+}
+.btn-dark:hover{opacity:.85;transform:translateY(-1px)}
+.btn-dark-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:var(--dark);
+  padding:.9rem 2rem;border-radius:2px;border:1.5px solid rgba(29,29,27,.3);
+  font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;transition:border-color .2s,transform .2s
+}
+.btn-dark-ghost:hover{border-color:var(--dark);transform:translateY(-1px)}
+
+/* FOOTER */
+footer{
+  background:#131311;padding:2.2rem 5vw;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+  border-top:1px solid rgba(255,255,255,.04)
+}
+.f-logo{
+  font-family:var(--ff-title);font-size:1.1rem;font-weight:800;
+  color:var(--white);text-decoration:none;letter-spacing:-.02em
+}
+.f-logo .dot{color:var(--yellow)}
+.f-copy{font-size:.72rem;font-weight:300;color:rgba(255,255,255,.2);letter-spacing:.04em}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s,transform .65s}
+.reveal.vis{opacity:1;transform:none}
+
+/* ANIMS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* MOBILE */
+@media(max-width:880px){
+  .nav-links{display:none}.nav-links.open{
+    display:flex;flex-direction:column;
+    position:fixed;top:60px;left:0;right:0;
+    background:var(--dark);padding:2rem 5vw;gap:1.2rem;
+    border-bottom:1px solid rgba(255,255,255,.06)
+  }
+  .hbg{display:flex}
+  #inicio{padding-top:60px;justify-content:center;min-height:100svh}
+  .hero-h1{font-size:clamp(2.8rem,11vw,5rem)}
+  .hero-bottom{flex-direction:column;align-items:flex-start}
+  .imp-grid,.pkgs{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;gap:2.5rem}
+  .steps::before{display:none}
+}
+@media(max-width:540px){
+  .steps{grid-template-columns:1fr}
+  .hero-h1{font-size:clamp(2.4rem,13vw,4rem)}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursorDot" style="top:0;left:0;position:fixed"><div class="cursor-dot"></div></div>
+<div class="cursor" id="cursorRing" style="top:0;left:0;position:fixed"><div class="cursor-ring"></div></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#inicio" class="nav-logo">gioh<span class="dot">.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#importancia">Por que investir</a></li>
+    <li><a href="#pacotes">Pacotes</a></li>
+    <li><a href="#processo">Processo</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="https://wa.me/5585921477259" class="nav-cta">Falar agora</a></li>
+  </ul>
+  <button class="hbg" id="hbg" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="hero-bg-text">MARCA</div>
+  <div class="hero-tag"><span></span>Identidade Visual</div>
+  <h1 class="hero-h1">Sua marca<br>precisa de um<br><mark>rosto.</mark></h1>
+  <div class="hero-bottom">
+    <p class="hero-sub">Do logotipo ao manual completo criamos a linguagem visual que posiciona sua marca e fica na memória.</p>
+    <div class="hero-actions">
+      <a href="#pacotes" class="btn-y">Ver pacotes →</a>
+      <a href="#importancia" class="btn-ghost">Por que importa</a>
+    </div>
+  </div>
+  <div class="scroll-ind"><span class="scroll-line"></span>scroll</div>
+</section>
+
+<!-- IMPORTÂNCIA -->
+<section id="importancia">
+  <div class="imp-grid">
+    <div class="reveal">
+      <div class="imp-label">Por que investir</div>
+      <h2 class="imp-title">Identidade visual é o <em>DNA</em> da sua marca</h2>
+      <p class="imp-body">Antes de qualquer post ou campanha, existe um elemento que silenciosamente comunica quem você é. Ela não é apenas um logotipo é a linguagem completa pela qual seu negócio fala com o mundo.</p>
+      <div class="imp-callout">
+        <p>"É a partir da identidade visual que toda a sua marca se desenvolve e esse posicionamento dita toda a vida da marca."</p>
+      </div>
+      <p class="imp-body">Marcas com identidade bem definida atraem o cliente certo, justificam o preço justo e constroem confiança de forma consistente. Esse é o fundamento que torna tudo mais escalável.</p>
+    </div>
+    <div class="pillars reveal" style="transition-delay:.15s">
+      <div class="pillar">
+        <span class="pillar-num">01</span>
+        <div>
+          <div class="pillar-name">Reconhecimento imediato</div>
+          <p class="pillar-text">Seu público reconhece sua marca antes mesmo de ler o nome pela cor, forma e estilo.</p>
+        </div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-num">02</span>
+        <div>
+          <div class="pillar-name">Posicionamento de valor</div>
+          <p class="pillar-text">Uma marca visualmente coerente eleva a percepção de qualidade e justifica seus preços.</p>
+        </div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-num">03</span>
+        <div>
+          <div class="pillar-name">Consistência que converte</div>
+          <p class="pillar-text">Quando todos os pontos de contato falam a mesma língua visual, a confiança cresce.</p>
+        </div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-num">04</span>
+        <div>
+          <div class="pillar-name">Base para escalar</div>
+          <p class="pillar-text">Com identidade definida, novos produtos e plataformas já têm um guia para seguir.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACOTES -->
+<section id="pacotes">
+  <div class="sec-head reveal">
+    <div class="sec-label">Investimento</div>
+    <h2 class="sec-title">Escolha o pacote <em>certo</em></h2>
+    <p class="sec-sub" style="color:rgba(255,255,255,.4)">Cada pacote foi construído para entregar o que sua marca precisa no estágio certo de crescimento.</p>
+  </div>
+  <div class="pkgs reveal" style="transition-delay:.1s">
+
+    <div class="pkg">
+      <div class="pkg-tier">Pacote 01</div>
+      <div class="pkg-name">Essencial</div>
+      <p class="pkg-desc">Para quem está começando e precisa de uma identidade funcional e sólida.</p>
+      <div class="pkg-price"><span class="pkg-r">R$</span><span class="pkg-val">500</span></div>
+      <ul class="pkg-feats">
+        <li>Logotipo Principal + Submark circular</li>
+        <li>Paleta de Cores (digital e impressão)</li>
+        <li>Tipografia institucional definida</li>
+        <li>Manual de Uso Simplificado (PDF)</li>
+        <li>2–3 mockups digitais</li>
+      </ul>
+      <a href="https://wa.me/5585921477259?text=Olá!%20Quero%20o%20Pacote%20Essencial%20(R%24500)" class="pkg-btn-w pb-outline">Solicitar Essencial</a>
+    </div>
+
+    <div class="pkg hot">
+      <div class="pkg-ribbon">Mais popular</div>
+      <div class="pkg-tier">Pacote 02</div>
+      <div class="pkg-name">Profissional</div>
+      <p class="pkg-desc">Presença completa: digital, social e impresso. Para quem quer crescer com consistência.</p>
+      <div class="pkg-price"><span class="pkg-r">R$</span><span class="pkg-val">650</span></div>
+      <ul class="pkg-feats">
+        <li class="inc">Tudo do Essencial</li>
+        <li>Grafismos e elementos de apoio</li>
+        <li>Identidade para Redes Sociais</li>
+        <li>Destaques do Instagram + perfil</li>
+        <li>Cartão de Visitas + Papel Timbrado</li>
+        <li>~5 mockups contextuais</li>
+      </ul>
+      <a href="https://wa.me/5585921477259?text=Olá!%20Quero%20o%20Pacote%20Profissional%20(R%24650)" class="pkg-btn-w pb-fill">Solicitar Profissional</a>
+    </div>
+
+    <div class="pkg">
+      <div class="pkg-tier">Pacote 03</div>
+      <div class="pkg-name">Premium</div>
+      <p class="pkg-desc">Identidade completa do digital ao físico, pronta para produção e crescimento.</p>
+      <div class="pkg-price"><span class="pkg-r">R$</span><span class="pkg-val">950</span></div>
+      <ul class="pkg-feats">
+        <li class="inc">Tudo do Profissional</li>
+        <li>Manual de Identidade Visual Completo</li>
+        <li>Identidade para Brindes (caneca/sacola)</li>
+        <li>Estudo de Fachada</li>
+        <li>Arquivos fechados para gráfica</li>
+      </ul>
+      <a href="https://wa.me/5585921477259?text=Olá!%20Quero%20o%20Pacote%20Premium%20(R%24950)" class="pkg-btn-w pb-outline">Solicitar Premium</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo">
+  <div class="sec-head reveal">
+    <div class="sec-label">Como funciona</div>
+    <h2 class="sec-title">Do briefing à <em>entrega</em></h2>
+    <p class="sec-sub">5 etapas objetivas para criar sua identidade com intenção e estratégia.</p>
+  </div>
+  <div class="steps">
+    <div class="step-item">
+      <div class="step-circle">01</div>
+      <div class="step-name">Briefing</div>
+      <p class="step-desc">Você me conta sobre sua marca, público e objetivos.</p>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">02</div>
+      <div class="step-name">Conceito</div>
+      <p class="step-desc">Defino a direção estética e personalidade visual.</p>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">03</div>
+      <div class="step-name">Criação</div>
+      <p class="step-desc">Desenvolvo todos os elementos do pacote escolhido.</p>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">04</div>
+      <div class="step-name">Apresentação</div>
+      <p class="step-desc">Visualiza sua marca em mockups reais. Refinamos juntos.</p>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">05</div>
+      <div class="step-name">Entrega</div>
+      <p class="step-desc">Arquivos organizados + manual prontos para usar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARATIVO -->
+<section id="comparativo">
+  <div class="sec-head reveal" style="text-align:center">
+    <div class="sec-label" style="justify-content:center">Comparativo</div>
+    <h2 class="sec-title" style="text-align:center">O que está <em>incluso</em></h2>
+  </div>
+  <div class="tbl-wrap reveal">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:42%;text-align:left">Entregável</th>
+          <th>Essencial</th>
+          <th class="th-hot">Profissional</th>
+          <th>Premium</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Logotipo Principal + Submark</td><td><span class="yes">✦</span></td><td><span class="yes">✦</span></td><td><span class="yes">✦</span></td></tr>
+        <tr><td>Paleta de Cores + Tipografia</td><td><span class="yes">✦</span></td><td><span class="yes">✦</span></td><td><span class="yes">✦</span></td></tr>
+        <tr><td>Manual Simplificado</td><td><span class="yes">✦</span></td><td><span class="yes">✦</span></td><td><span class="yes">✦</span></td></tr>
+        <tr><td>Mockups</td><td>2–3</td><td>~5</td><td>~5+</td></tr>
+        <tr><td>Grafismos + Identidade Social</td><td><span class="no"> </span></td><td><span class="yes">✦</span></td><td><span class="yes">✦</span></td></tr>
+        <tr><td>Papelaria (cartão + timbrado)</td><td><span class="no"> </span></td><td><span class="yes">✦</span></td><td><span class="yes">✦</span></td></tr>
+        <tr><td>Manual Completo de IV</td><td><span class="no"> </span></td><td><span class="no"> </span></td><td><span class="yes">✦</span></td></tr>
+        <tr><td>Brindes + Fachada</td><td><span class="no"> </span></td><td><span class="no"> </span></td><td><span class="yes">✦</span></td></tr>
+        <tr><td>Arquivos fechados para gráfica</td><td><span class="no"> </span></td><td><span class="no"> </span></td><td><span class="yes">✦</span></td></tr>
+      </tbody>
+      <tfoot>
+        <tr class="tf-price">
+          <td>Investimento</td>
+          <td>R$ 500</td>
+          <td class="hot-price">R$ 650</td>
+          <td>R$ 950</td>
+        </tr>
+        <tr class="tf-cta">
+          <td></td>
+          <td><a href="https://wa.me/5585921477259?text=Pacote%20Essencial" class="pkg-btn-w pb-outline" style="padding:.55rem .9rem;font-size:.7rem">Solicitar</a></td>
+          <td><a href="https://wa.me/5585921477259?text=Pacote%20Profissional" class="pkg-btn-w pb-fill" style="padding:.55rem .9rem;font-size:.7rem">Solicitar</a></td>
+          <td><a href="https://wa.me/5585921477259?text=Pacote%20Premium" class="pkg-btn-w pb-outline" style="padding:.55rem .9rem;font-size:.7rem">Solicitar</a></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="sec-head reveal" style="text-align:center">
+    <div class="sec-label" style="justify-content:center">FAQ</div>
+    <h2 class="sec-title" style="text-align:center">Dúvidas <em>frequentes</em></h2>
+  </div>
+  <div class="faq-grid reveal">
+    <div class="faq-item">
+      <div class="faq-q">Qual o prazo de entrega? <span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>Essencial: 7–10 dias úteis. Profissional: 10–15. Premium: 15–20 dias úteis após aprovação do briefing e pagamento.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Quantas revisões estão inclusas? <span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>Uma rodada de ajustes após a apresentação. Revisões extras podem ser acordadas com valor adicional conforme o escopo.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Quais formatos de arquivo recebo? <span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>Vetoriais editáveis (AI/PDF) para impressão e PNG/SVG para uso digital. O Premium inclui arquivos fechados milimetrados para gráfica.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Já tenho logo posso só atualizar? <span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>Sim! Avaliamos sua logo atual e decidimos juntos: reidentidade (atualização) ou identidade do zero. Me chama no WhatsApp.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Como funciona o pagamento? <span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>50% na aprovação do orçamento e 50% na entrega final. Aceito Pix e transferência bancária.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Os direitos da identidade ficam comigo? <span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>Sim. Após pagamento integral, todos os direitos de uso são transferidos para você. Pode registrar a marca normalmente.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contato">
+  <div class="cta-bg"><div class="cta-bg-word">IDENTIDADE</div></div>
+  <div class="cta-label">Vamos começar</div>
+  <h2 class="cta-h2">Pronta para dar<br>rosto à sua marca?</h2>
+  <p class="cta-sub">Envie um briefing ou tire dúvidas pelo WhatsApp. Respondo rápido e sem enrolação.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/5585921477259?text=Olá!%20Quero%20criar%20minha%20identidade%20visual" class="btn-dark">Falar no WhatsApp →</a>
+    <a href="#pacotes" class="btn-dark-ghost">Ver pacotes</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#inicio" class="f-logo">gioh<span class="dot">.</span></a>
+  <p class="f-copy">© 2026 Gioh Designer Todos os direitos reservados</p>
+</footer>
+
+<script>
+const dot = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
+function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)}
+animRing();
+
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>30));
+nav.classList.add('solid');
+
+const hbg=document.getElementById('hbg');
+const nl=document.getElementById('navLinks');
+hbg.addEventListener('click',()=>nl.classList.toggle('open'));
+nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nl.classList.remove('open')));
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}})
+},{threshold:.1});
+document.querySelectorAll('.reveal,.step-item').forEach(el=>{
+  if(el.classList.contains('step-item')){
+    const i=[...el.parentElement.children].indexOf(el);
+    el.style.transitionDelay=(i*0.1)+'s';
+  }
+  obs.observe(el);
+});
+
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.closest('.faq-item');
+    const was=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!was)item.classList.add('open');
+  });
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+</script>
+</body>
+</html>
